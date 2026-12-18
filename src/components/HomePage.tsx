@@ -78,7 +78,7 @@ export function HomePage({ language, onNavigate }: HomePageProps) {
         <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="flex flex-col justify-center lg:col-span-6">
             <p className="text-sm font-medium text-[#1B5E20] dark:text-[#66BB6A]">
-              Smart Agricultural Diagnostics · English & తెలుగు
+              Free Smart Plant Diagnostics · English & తెలుగు
             </p>
             <h1 className="mt-3 max-w-xl font-display text-[clamp(2.25rem,4vw,3.65rem)] font-bold leading-[1.1] tracking-tight text-balance text-[#142216] dark:text-[#EFF5F0]">
               {t(language, 'heroTitle')}{' '}

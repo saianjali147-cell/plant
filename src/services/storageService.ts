@@ -1,5 +1,6 @@
 import type {
   CareTask,
+  ChatMessage,
   Language,
   PlantAnalysisResult,
   PlantScanRecord,
@@ -11,9 +12,17 @@ const KEYS = {
   SESSION: 'plantcare_session_v1',
   SCANS: 'plantcare_scans_v1',
   TASKS: 'plantcare_tasks_v1',
+  CHATS: 'plantcare_chats_v1',
   THEME: 'plantcare_theme_v1',
   LANG: 'plantcare_lang_v1',
 };
+
+export function toLocalDateKey(date: Date = new Date()): string {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
 
 interface StoredUser extends UserProfile {
   passwordHash: string;
@@ -269,6 +278,23 @@ export function deleteCareTask(taskId: string, userId: string): CareTask[] {
   return getCareTasksForUser(userId);
 }
 
+export function getChatHistoryForUser(userId: string): ChatMessage[] {
+  const map = safeParse<Record<string, ChatMessage[]>>(localStorage.getItem(KEYS.CHATS), {});
+  return Array.isArray(map[userId]) ? map[userId] : [];
+}
+
+export function saveChatHistoryForUser(userId: string, messages: ChatMessage[]): void {
+  const map = safeParse<Record<string, ChatMessage[]>>(localStorage.getItem(KEYS.CHATS), {});
+  map[userId] = messages.slice(-40);
+  localStorage.setItem(KEYS.CHATS, JSON.stringify(map));
+}
+
+export function clearChatHistoryForUser(userId: string): void {
+  const map = safeParse<Record<string, ChatMessage[]>>(localStorage.getItem(KEYS.CHATS), {});
+  delete map[userId];
+  localStorage.setItem(KEYS.CHATS, JSON.stringify(map));
+}
+
 export async function compressImageForStorage(
   dataUrl: string,
   maxWidth = 640,
@@ -294,6 +320,37 @@ export async function compressImageForStorage(
   });
 }
 
+export async function prepareImageForAnalysis(
+  dataUrl: string,
+  maxDim = 1024,
+  quality = 0.85
+): Promise<{ dataUrl: string; mimeType: string }> {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => {
+      const longest = Math.max(img.width, img.height);
+      const scale = longest > maxDim ? maxDim / longest : 1;
+      const width = Math.max(1, Math.round(img.width * scale));
+      const height = Math.max(1, Math.round(img.height * scale));
+      const canvas = document.createElement('canvas');
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) {
+        resolve({ dataUrl, mimeType: 'image/jpeg' });
+        return;
+      }
+      ctx.drawImage(img, 0, 0, width, height);
+      resolve({
+        dataUrl: canvas.toDataURL('image/jpeg', quality),
+        mimeType: 'image/jpeg',
+      });
+    };
+    img.onerror = () => resolve({ dataUrl, mimeType: 'image/jpeg' });
+    img.src = dataUrl;
+  });
+}
+
 export function downloadHealthReportFile(
   analysis: PlantAnalysisResult,
   imageDataUrl?: string,
@@ -309,6 +366,11 @@ export function downloadHealthReportFile(
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;');
+
+  const safeImgSrc =
+    imageDataUrl && /^data:image\/(jpeg|jpg|png);base64,[a-zA-Z0-9+/=]+$/.test(imageDataUrl)
+      ? imageDataUrl
+      : '';
 
   const html = `<!doctype html>
 <html lang="en">
@@ -335,7 +397,7 @@ export function downloadHealthReportFile(
   <div class="container">
     <h1>PlantCare AI – Plant Health Report</h1>
     <div class="meta">Generated: ${escapeHtml(dateStr)}</div>
-    ${imageDataUrl ? `<img src="${imageDataUrl}" alt="Scanned plant leaf" />` : ''}
+    ${safeImgSrc ? `<img src="${safeImgSrc}" alt="Scanned plant leaf" />` : ''}
     <div class="grid">
       <div class="box"><div class="label">Identified Plant</div><div class="val">${escapeHtml(analysis.plantName)}</div></div>
       <div class="box"><div class="label">Detected Condition</div><div class="val">${escapeHtml(analysis.detectedDisease)}</div></div>

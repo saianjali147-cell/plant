@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import {
   BookOpen,
   CalendarDays,
@@ -15,11 +15,13 @@ import {
 import { PLANT_LIBRARY } from '../data/plantLibrary';
 import type { CareCategory, CareFrequency, CareTask, Language } from '../types';
 import { t } from '../i18n/translations';
+import { toLocalDateKey } from '../services/storageService';
 
 interface PlantCarePageProps {
   language: Language;
   tasks: CareTask[];
   initialTab?: 'calendar' | 'library';
+  onTabChange?: (tab: 'calendar' | 'library') => void;
   onAddTask: (task: {
     plantName: string;
     category: CareCategory;
@@ -37,6 +39,7 @@ export function PlantCarePage({
   language,
   tasks,
   initialTab = 'calendar',
+  onTabChange,
   onAddTask,
   onToggleTask,
   onDeleteTask,
@@ -46,8 +49,17 @@ export function PlantCarePage({
   const [weekOffset, setWeekOffset] = useState(0);
   const [categoryFilter, setCategoryFilter] = useState<'All' | CareCategory>('All');
 
+  useEffect(() => {
+    setActiveTab(initialTab);
+  }, [initialTab]);
+
+  const handleSetTab = (tab: 'calendar' | 'library') => {
+    setActiveTab(tab);
+    onTabChange?.(tab);
+  };
+
   // Task form state
-  const todayStr = new Date().toISOString().slice(0, 10);
+  const todayStr = toLocalDateKey();
   const [plantName, setPlantName] = useState('');
   const [category, setCategory] = useState<CareCategory>('Watering');
   const [title, setTitle] = useState('');
@@ -96,7 +108,7 @@ export function PlantCarePage({
   const weekDays = Array.from({ length: 7 }, (_, i) => {
     const d = new Date(startOfWeek);
     d.setDate(startOfWeek.getDate() + i);
-    const iso = d.toISOString().slice(0, 10);
+    const iso = toLocalDateKey(d);
     return {
       iso,
       dayName: d.toLocaleDateString(undefined, { weekday: 'short' }),
@@ -152,7 +164,7 @@ export function PlantCarePage({
         <div className="inline-flex shrink-0 rounded-xl border border-[#DCE7DC] bg-[#FFFFFF] p-1 dark:border-[#1F2E23] dark:bg-[#121C15]">
           <button
             type="button"
-            onClick={() => setActiveTab('calendar')}
+            onClick={() => handleSetTab('calendar')}
             className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold whitespace-nowrap transition-colors ${
               activeTab === 'calendar'
                 ? 'bg-[#1B5E20] text-white dark:bg-[#2E7D32]'
@@ -164,7 +176,7 @@ export function PlantCarePage({
           </button>
           <button
             type="button"
-            onClick={() => setActiveTab('library')}
+            onClick={() => handleSetTab('library')}
             className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold whitespace-nowrap transition-colors ${
               activeTab === 'library'
                 ? 'bg-[#1B5E20] text-white dark:bg-[#2E7D32]'

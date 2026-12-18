@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import type { CareTask, Language, PageRoute, PlantScanRecord } from '../types';
 import { t } from '../i18n/translations';
+import { toLocalDateKey } from '../services/storageService';
 
 interface DashboardPageProps {
   language: Language;
@@ -40,13 +41,13 @@ export function DashboardPage({
       ? Math.round(scans.reduce((acc, s) => acc + s.analysis.healthScore, 0) / totalScanned)
       : 0;
 
-  // Build real 7-day activity counts from actual scan timestamps
+  // Build real 7-day activity counts from actual scan timestamps in local timezone
   const days = Array.from({ length: 7 }, (_, i) => {
     const d = new Date();
     d.setDate(d.getDate() - (6 - i));
-    const dateKey = d.toISOString().slice(0, 10);
+    const dateKey = toLocalDateKey(d);
     const label = d.toLocaleDateString(undefined, { weekday: 'short' });
-    const dayScans = scans.filter((s) => s.createdAt.slice(0, 10) === dateKey);
+    const dayScans = scans.filter((s) => toLocalDateKey(new Date(s.createdAt)) === dateKey);
     const healthy = dayScans.filter((s) => s.analysis.status === 'Healthy').length;
     const flagged = dayScans.length - healthy;
     return { dateKey, label, total: dayScans.length, healthy, flagged };

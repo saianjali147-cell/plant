@@ -182,6 +182,7 @@ async function startServer() {
       'If the image does NOT show a plant, leaf, stem, or crop, or if it is too blurry, dark, or obstructed to evaluate, set isPlantImage to false, set classification to "Unclear", set confidence appropriately low, and explain clearly in rejectionReason.',
       'Never invent symptoms that are not visible in the image. Base your confidence score honestly on visual clarity and diagnostic certainty.',
       'Keep treatment advice safe, practical, and sustainable. Prioritize cultural care, sanitation, and safe organic or widely approved low-toxicity approaches; never recommend dangerous or restricted chemical dosages.',
+      'Be concise and direct: provide 2 to 4 short, clear bullet points per list and 1 to 2 crisp sentences for descriptions.',
       languageInstruction,
     ].join(' ');
 
@@ -190,7 +191,7 @@ async function startServer() {
 
     try {
       const interaction = await ai.interactions.create({
-        model: 'gemini-4-hydrogen',
+        model: 'gemini-3.5-flash-lite',
         input: [
           {
             type: 'image',
@@ -203,6 +204,9 @@ async function startServer() {
           },
         ],
         system_instruction: systemInstruction,
+        generation_config: {
+          thinking_level: 'minimal',
+        },
         response_format: {
           type: 'text',
           mime_type: 'application/json',
@@ -310,9 +314,12 @@ async function startServer() {
 
     try {
       const interaction = await ai.interactions.create({
-        model: 'gemini-4-hydrogen',
+        model: 'gemini-3.5-flash-lite',
         input: interactionInput,
         system_instruction: systemInstruction,
+        generation_config: {
+          thinking_level: 'minimal',
+        },
         store: false,
       });
 

@@ -32,6 +32,7 @@ import {
   saveLanguage,
   saveScanRecord,
   saveTheme,
+  toLocalDateKey,
   toggleCareTask,
 } from './services/storageService';
 import { Navbar } from './components/Navbar';
@@ -149,7 +150,7 @@ export default function App() {
       plantName: analysis.plantName,
       category: 'Watering',
       title: `Water & inspect ${analysis.plantName}`,
-      dueDate: tomorrow.toISOString().slice(0, 10),
+      dueDate: toLocalDateKey(tomorrow),
       frequency: 'Weekly',
       notes: analysis.treatmentRecommendations.watering,
     });
@@ -159,7 +160,7 @@ export default function App() {
         plantName: analysis.plantName,
         category: 'Pruning',
         title: `Follow-up check: ${analysis.detectedDisease}`,
-        dueDate: inThreeDays.toISOString().slice(0, 10),
+        dueDate: toLocalDateKey(inThreeDays),
         frequency: 'Once',
         notes: analysis.nextSteps[0] || analysis.treatmentRecommendations.careMethods[0],
       });
@@ -236,10 +237,10 @@ export default function App() {
 
         {route === 'care' && (
           <PlantCarePage
-            key={careTab}
             language={language}
             tasks={tasks}
             initialTab={careTab}
+            onTabChange={setCareTab}
             onAddTask={handleAddCareTask}
             onToggleTask={handleToggleTask}
             onDeleteTask={handleDeleteTask}
@@ -250,6 +251,7 @@ export default function App() {
         {route === 'assistant' && (
           <AssistantPage
             language={language}
+            userId={scopeId}
             activeContextAnalysis={assistantContext}
             onClearContext={() => setAssistantContext(null)}
           />

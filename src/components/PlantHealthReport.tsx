@@ -62,6 +62,20 @@ export function PlantHealthReport({
   })();
 
   const StatusIcon = statusStyles.icon;
+  const healthScore = Math.max(0, Math.min(100, Number(analysis.healthScore) || 0));
+  const confidence = Math.max(0, Math.min(100, Number(analysis.confidence) || 0));
+  const symptoms = analysis.symptoms ?? [];
+  const possibleCauses = analysis.possibleCauses ?? [];
+  const nextSteps = analysis.nextSteps ?? [];
+  const rec = analysis.treatmentRecommendations ?? {
+    careMethods: [],
+    safeTreatments: [],
+    organicAlternatives: [],
+    watering: 'Water consistently at soil level based on topsoil moisture.',
+    sunlight: 'Provide species-appropriate sunlight exposure.',
+    soilCare: 'Ensure well-draining organic soil.',
+    preventionTips: [],
+  };
 
   return (
     <div className="rounded-2xl border border-[#DCE7DC] bg-[#FFFFFF] p-6 sm:p-8 dark:border-[#1F2E23] dark:bg-[#121C15]">
@@ -97,13 +111,13 @@ export function PlantHealthReport({
             {t(language, 'healthScoreLabel')}
           </div>
           <div className="mt-1.5 flex items-baseline gap-1 font-mono text-2xl font-semibold tabular-nums text-[#142216] dark:text-[#EFF5F0]">
-            <span>{analysis.healthScore}</span>
+            <span>{healthScore}</span>
             <span className="text-sm font-normal text-[#4B5E4D] dark:text-[#9CB0A0]">/ 100</span>
           </div>
           <div className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-[#DCE7DC] dark:bg-[#1F2E23]">
             <div
               className={`h-full rounded-full ${statusStyles.bar}`}
-              style={{ width: `${Math.max(0, Math.min(100, analysis.healthScore))}%` }}
+              style={{ width: `${healthScore}%` }}
             />
           </div>
         </div>
@@ -113,7 +127,7 @@ export function PlantHealthReport({
             {t(language, 'confidenceLabel')}
           </div>
           <div className="mt-1.5 font-mono text-2xl font-semibold tabular-nums text-[#142216] dark:text-[#EFF5F0]">
-            {analysis.confidence}%
+            {confidence}%
           </div>
           <div className="mt-2 text-xs text-[#4B5E4D] dark:text-[#9CB0A0]">
             Visual model certainty
@@ -150,7 +164,7 @@ export function PlantHealthReport({
               {t(language, 'symptomsTitle')}
             </h3>
             <ul className="mt-2 space-y-1.5 text-sm text-[#394A3B] dark:text-[#B4C5B7]">
-              {analysis.symptoms.map((sym, i) => (
+              {symptoms.map((sym, i) => (
                 <li key={i} className="flex items-start gap-2">
                   <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#4CAF50]" aria-hidden="true" />
                   <span>{sym}</span>
@@ -164,7 +178,7 @@ export function PlantHealthReport({
               {t(language, 'causesTitle')}
             </h3>
             <ul className="mt-2 space-y-1.5 text-sm text-[#394A3B] dark:text-[#B4C5B7]">
-              {analysis.possibleCauses.map((cause, i) => (
+              {possibleCauses.map((cause, i) => (
                 <li key={i} className="flex items-start gap-2">
                   <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#4CAF50]" aria-hidden="true" />
                   <span>{cause}</span>
@@ -178,7 +192,7 @@ export function PlantHealthReport({
               {t(language, 'nextStepsTitle')}
             </h3>
             <ul className="mt-2 space-y-1.5 text-sm text-[#394A3B] dark:text-[#B4C5B7]">
-              {analysis.nextSteps.map((step, i) => (
+              {nextSteps.map((step, i) => (
                 <li key={i} className="flex items-start gap-2">
                   <span className="font-mono text-xs font-semibold text-[#1B5E20] dark:text-[#81C784]">
                     {i + 1}.
@@ -205,7 +219,7 @@ export function PlantHealthReport({
               <span>{t(language, 'wateringLabel')}</span>
             </div>
             <p className="mt-2 text-sm leading-relaxed text-[#394A3B] dark:text-[#B4C5B7]">
-              {analysis.treatmentRecommendations.watering}
+              {rec.watering}
             </p>
           </div>
 
@@ -215,7 +229,7 @@ export function PlantHealthReport({
               <span>{t(language, 'sunlightLabel')}</span>
             </div>
             <p className="mt-2 text-sm leading-relaxed text-[#394A3B] dark:text-[#B4C5B7]">
-              {analysis.treatmentRecommendations.sunlight}
+              {rec.sunlight}
             </p>
           </div>
 
@@ -225,7 +239,7 @@ export function PlantHealthReport({
               <span>{t(language, 'soilCareLabel')}</span>
             </div>
             <p className="mt-2 text-sm leading-relaxed text-[#394A3B] dark:text-[#B4C5B7]">
-              {analysis.treatmentRecommendations.soilCare}
+              {rec.soilCare}
             </p>
           </div>
         </div>
@@ -237,7 +251,7 @@ export function PlantHealthReport({
               {t(language, 'careMethodsLabel')}
             </h4>
             <ul className="mt-2 space-y-1.5 text-sm text-[#394A3B] dark:text-[#B4C5B7]">
-              {analysis.treatmentRecommendations.careMethods.map((item, idx) => (
+              {(rec.careMethods ?? []).map((item, idx) => (
                 <li key={idx}>• {item}</li>
               ))}
             </ul>
@@ -248,7 +262,7 @@ export function PlantHealthReport({
               {t(language, 'safeTreatmentsLabel')}
             </h4>
             <ul className="mt-2 space-y-1.5 text-sm text-[#394A3B] dark:text-[#B4C5B7]">
-              {analysis.treatmentRecommendations.safeTreatments.map((item, idx) => (
+              {(rec.safeTreatments ?? []).map((item, idx) => (
                 <li key={idx}>• {item}</li>
               ))}
             </ul>
@@ -259,7 +273,7 @@ export function PlantHealthReport({
               {t(language, 'organicAlternativesLabel')}
             </h4>
             <ul className="mt-2 space-y-1.5 text-sm text-[#394A3B] dark:text-[#B4C5B7]">
-              {analysis.treatmentRecommendations.organicAlternatives.map((item, idx) => (
+              {(rec.organicAlternatives ?? []).map((item, idx) => (
                 <li key={idx}>• {item}</li>
               ))}
             </ul>
@@ -270,7 +284,7 @@ export function PlantHealthReport({
               {t(language, 'preventionLabel')}
             </h4>
             <ul className="mt-2 space-y-1.5 text-sm text-[#394A3B] dark:text-[#B4C5B7]">
-              {analysis.treatmentRecommendations.preventionTips.map((item, idx) => (
+              {(rec.preventionTips ?? []).map((item, idx) => (
                 <li key={idx}>• {item}</li>
               ))}
             </ul>

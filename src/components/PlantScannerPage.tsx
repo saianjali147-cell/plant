@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import type { Language, PlantAnalysisResult } from '../types';
 import { t } from '../i18n/translations';
+import { prepareImageForAnalysis } from '../services/storageService';
 import { PlantHealthReport } from './PlantHealthReport';
 
 interface PlantScannerPageProps {
@@ -43,9 +44,23 @@ export function PlantScannerPage({
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const [analyzing, setAnalyzing] = useState(false);
+  const [analyzeStage, setAnalyzeStage] = useState(0);
   const [errorMsg, setErrorMsg] = useState<string>('');
   const [analysis, setAnalysis] = useState<PlantAnalysisResult | null>(null);
   const [savedCurrent, setSavedCurrent] = useState(false);
+
+  useEffect(() => {
+    if (!analyzing) {
+      setAnalyzeStage(0);
+      return;
+    }
+    const t1 = window.setTimeout(() => setAnalyzeStage(1), 1500);
+    const t2 = window.setTimeout(() => setAnalyzeStage(2), 6500);
+    return () => {
+      window.clearTimeout(t1);
+      window.clearTimeout(t2);
+    };
+  }, [analyzing]);
 
   useEffect(() => {
     let active = true;
@@ -71,6 +86,13 @@ export function PlantScannerPage({
     setCameraOpen(false);
   };
 
+  useEffect(() => {
+    if (cameraOpen && videoRef.current && streamRef.current) {
+      videoRef.current.srcObject = streamRef.current;
+      videoRef.current.play().catch(() => {});
+    }
+  }, [cameraOpen]);
+
   const handleOpenCamera = async () => {
     setCameraError('');
     setErrorMsg('');
@@ -87,12 +109,6 @@ export function PlantScannerPage({
       });
       streamRef.current = stream;
       setCameraOpen(true);
-      setTimeout(() => {
-        if (videoRef.current) {
-          videoRef.current.srcObject = stream;
-          videoRef.current.play().catch(() => {});
-        }
-      }, 50);
     } catch {
       setCameraError(
         'Unable to access camera. Please allow camera permission in your browser or upload a leaf image from your device.'
@@ -194,12 +210,13 @@ export function PlantScannerPage({
     setSavedCurrent(false);
 
     try {
+      const optimized = await prepareImageForAnalysis(imagePreview, 768, 0.82);
       const response = await fetch('/api/analyze-plant', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          imageBase64: imagePreview,
-          mimeType,
+          imageBase64: optimized.dataUrl,
+          mimeType: optimized.mimeType || mimeType,
           language,
         }),
       });
@@ -445,9 +462,13 @@ export function PlantScannerPage({
             {analyzing && (
               <div className="mt-4 space-y-2 rounded-xl border border-[#E6EFE6] bg-[#F8FAF5] p-3.5 text-xs text-[#4B5E4D] dark:border-[#1F2E23] dark:bg-[#0E1710] dark:text-[#9CB0A0]">
                 <div className="font-medium text-[#1B5E20] dark:text-[#81C784]">
-                  Inspecting foliage features...
+                  {analyzeStage === 0
+                    ? 'Optimizing and uploading leaf image...'
+                    : analyzeStage === 1
+                    ? 'Inspecting foliage pigmentation, spots, and species...'
+                    : 'Compiling personalized organic care & treatment plan...'}
                 </div>
-                <p>Checking leaf pigmentation, lesion borders, and species morphology.</p>
+                <p>Free AI vision screening typically completes in 10–25 seconds.</p>
               </div>
             )}
           </div>

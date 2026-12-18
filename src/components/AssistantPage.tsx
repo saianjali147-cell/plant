@@ -11,24 +11,35 @@ import {
 } from 'lucide-react';
 import type { ChatMessage, Language, PlantAnalysisResult } from '../types';
 import { t } from '../i18n/translations';
-import { generateId } from '../services/storageService';
+import {
+  clearChatHistoryForUser,
+  generateId,
+  getChatHistoryForUser,
+  saveChatHistoryForUser,
+} from '../services/storageService';
 
 interface AssistantPageProps {
   language: Language;
+  userId: string;
   activeContextAnalysis: PlantAnalysisResult | null;
   onClearContext: () => void;
 }
 
 export function AssistantPage({
   language,
+  userId,
   activeContextAnalysis,
   onClearContext,
 }: AssistantPageProps) {
-  const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [messages, setMessages] = useState<ChatMessage[]>(() => getChatHistoryForUser(userId));
   const [inputText, setInputText] = useState('');
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const scrollEndRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    setMessages(getChatHistoryForUser(userId));
+  }, [userId]);
 
   const suggestedQuestions =
     language === 'te'
@@ -63,6 +74,7 @@ export function AssistantPage({
 
     const nextMessages = [...messages, userMsg];
     setMessages(nextMessages);
+    saveChatHistoryForUser(userId, nextMessages);
     setInputText('');
     setLoading(true);
 
@@ -92,7 +104,11 @@ export function AssistantPage({
         text: payload.reply,
         createdAt: new Date().toISOString(),
       };
-      setMessages((prev) => [...prev, assistantMsg]);
+      setMessages((prev) => {
+        const updated = [...prev, assistantMsg];
+        saveChatHistoryForUser(userId, updated);
+        return updated;
+      });
     } catch (err: unknown) {
       setErrorMsg(err instanceof Error ? err.message : 'Unexpected chat error occurred.');
     } finally {
@@ -122,6 +138,7 @@ export function AssistantPage({
             type="button"
             onClick={() => {
               setMessages([]);
+              clearChatHistoryForUser(userId);
               setErrorMsg('');
             }}
             className="inline-flex shrink-0 items-center gap-2 rounded-xl border border-[#DCE7DC] bg-[#FFFFFF] px-4 py-2 text-xs font-semibold whitespace-nowrap text-[#142216] hover:bg-[#F8FAF5] dark:border-[#1F2E23] dark:bg-[#121C15] dark:text-[#EFF5F0] dark:hover:bg-[#18261B]"

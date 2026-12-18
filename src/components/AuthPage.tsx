@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import {
   AlertCircle,
   CheckCircle2,
@@ -55,6 +55,13 @@ export function AuthPage({
     user?.growerType ?? 'Home Gardener'
   );
   const [editLocation, setEditLocation] = useState(user?.location ?? '');
+
+  useEffect(() => {
+    setEditName(user?.name ?? '');
+    setEditGrowerType(user?.growerType ?? 'Home Gardener');
+    setEditLocation(user?.location ?? '');
+    setErrorMsg('');
+  }, [user]);
 
   const validateEmail = (val: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val.trim());
 
@@ -166,6 +173,7 @@ export function AuthPage({
 
   const handleProfileSave = (e: FormEvent) => {
     e.preventDefault();
+    setErrorMsg('');
     if (!user) return;
     if (editName.trim().length < 2) {
       setErrorMsg('Name must be at least 2 characters.');
@@ -254,6 +262,16 @@ export function AuthPage({
             <h2 className="font-display text-lg font-semibold text-[#142216] dark:text-[#EFF5F0]">
               Profile Settings
             </h2>
+
+            {errorMsg && (
+              <div
+                role="alert"
+                className="mt-4 flex items-start gap-2 rounded-xl border border-[#FCA5A5] bg-[#FEE2E2]/70 p-3 text-xs text-[#991B1B] dark:border-[#991B1B]/60 dark:bg-[#2B1215] dark:text-[#FCA5A5]"
+              >
+                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>{errorMsg}</span>
+              </div>
+            )}
 
             <div className="mt-4 space-y-4">
               <div>
@@ -564,6 +582,18 @@ export function AuthPage({
                   className="w-full rounded-xl bg-[#1B5E20] py-3 text-sm font-semibold text-white hover:bg-[#144718] dark:bg-[#2E7D32]"
                 >
                   Update Password
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setResetCodeSent('');
+                    setEnteredCode('');
+                    setNewPassword('');
+                    setErrorMsg('');
+                  }}
+                  className="w-full text-center text-xs font-medium text-[#4B5E4D] hover:text-[#1B5E20] hover:underline dark:text-[#9CB0A0]"
+                >
+                  Use a different email
                 </button>
               </form>
             )}
