@@ -27,10 +27,13 @@ export function Footer({
                 <Leaf className="h-4 w-4" aria-hidden="true" />
               </span>
               <span className="font-display text-lg font-bold text-[#142216] dark:text-[#EFF5F0]">
-                PlantCare AI
+                PlantPulse
               </span>
             </div>
-            <p className="mt-3 max-w-md text-sm leading-relaxed text-[#4B5E4D] dark:text-[#9CB0A0]">
+            <p className="mt-2 text-xs font-semibold tracking-wide text-[#1B5E20] dark:text-[#81C784]">
+              Live and let live
+            </p>
+            <p className="mt-2 max-w-md text-sm leading-relaxed text-[#4B5E4D] dark:text-[#9CB0A0]">
               {t(language, 'heroSubtitle')}
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-4 text-xs text-[#4B5E4D] dark:text-[#9CB0A0]">
@@ -104,7 +107,7 @@ export function Footer({
 
         <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-[#E6EFE6] pt-6 sm:flex-row sm:items-center dark:border-[#1F2E23]">
           <p className="text-xs text-[#596D5C] dark:text-[#8DA391]">
-            © {new Date().getFullYear()} PlantCare AI – Smart Plant Health Checker. Image-based AI insights are advisory predictions.
+            © {new Date().getFullYear()} PlantPulse – Live and let live. Image-based AI insights are advisory predictions.
           </p>
 
           <div className="flex items-center gap-3">

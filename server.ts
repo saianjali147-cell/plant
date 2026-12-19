@@ -262,7 +262,7 @@ async function startServer() {
     const ai = getAiClient();
     if (!ai) {
       res.status(503).json({
-        error: 'PlantCare Assistant is currently unavailable because no AI model key is configured on the server.',
+        error: 'PlantPulse Assistant is currently unavailable because no AI model key is configured on the server.',
         unavailable: true,
       });
       return;
@@ -286,7 +286,7 @@ async function startServer() {
       .slice(-16);
 
     if (validMessages.length === 0) {
-      res.status(400).json({ error: 'Please enter a message to ask PlantCare Assistant.' });
+      res.status(400).json({ error: 'Please enter a message to ask PlantPulse Assistant.' });
       return;
     }
 
@@ -297,7 +297,7 @@ async function startServer() {
         : '';
 
     const systemInstruction = [
-      'You are PlantCare Assistant, a helpful, knowledgeable agronomist and plant care specialist.',
+      'You are PlantPulse Assistant, a helpful, knowledgeable agronomist and plant care specialist.',
       'You answer questions about plant diseases, plant identification, watering schedules, soil health, fertilizers, sunlight requirements, plant growth, organic gardening, and disease prevention.',
       'Be practical, empathetic, clear, and concise. Use clean structured bullet points when listing steps.',
       'Never provide unsafe chemical mixing ratios or hazardous pesticide instructions; emphasize safe cultural and organic methods first, and remind users that visual advice is predictive.',
@@ -325,7 +325,7 @@ async function startServer() {
 
       const reply = interaction.output_text?.trim();
       if (!reply) {
-        res.status(502).json({ error: 'PlantCare Assistant returned an empty reply. Please try again.' });
+        res.status(502).json({ error: 'PlantPulse Assistant returned an empty reply. Please try again.' });
         return;
       }
 
@@ -333,7 +333,7 @@ async function startServer() {
     } catch (err: unknown) {
       const errorObj = err as { status?: number; message?: string };
       const status = typeof errorObj?.status === 'number' ? errorObj.status : 500;
-      const message = errorObj?.message || 'Unable to reach PlantCare Assistant right now.';
+      const message = errorObj?.message || 'Unable to reach PlantPulse Assistant right now.';
       res.status(status >= 400 && status < 600 ? status : 500).json({ error: message });
     }
   });
@@ -354,7 +354,7 @@ async function startServer() {
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`PlantCare AI server listening on http://0.0.0.0:${PORT}`);
+    console.log(`PlantPulse server listening on http://0.0.0.0:${PORT}`);
   });
 }
 

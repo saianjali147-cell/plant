@@ -376,7 +376,7 @@ export function downloadHealthReportFile(
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <title>PlantCare AI Health Report - ${escapeHtml(analysis.plantName)}</title>
+  <title>PlantPulse Health Report - ${escapeHtml(analysis.plantName)}</title>
   <style>
     body { font-family: system-ui, -apple-system, sans-serif; color: #142216; background: #F8FAF5; margin: 0; padding: 32px; line-height: 1.55; }
     .container { max-width: 820px; margin: 0 auto; background: #FFFFFF; border: 1px solid #DCE7DC; border-radius: 16px; padding: 32px; }
@@ -395,7 +395,7 @@ export function downloadHealthReportFile(
 </head>
 <body>
   <div class="container">
-    <h1>PlantCare AI – Plant Health Report</h1>
+    <h1>PlantPulse – Plant Health Report</h1>
     <div class="meta">Generated: ${escapeHtml(dateStr)}</div>
     ${safeImgSrc ? `<img src="${safeImgSrc}" alt="Scanned plant leaf" />` : ''}
     <div class="grid">

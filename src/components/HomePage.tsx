@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   ArrowRight,
   BookOpen,
@@ -6,6 +6,8 @@ import {
   Camera,
   CheckCircle2,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   History,
   LayoutDashboard,
   Leaf,
@@ -23,15 +25,93 @@ interface HomePageProps {
 
 export function HomePage({ language, onNavigate }: HomePageProps) {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
-  const [heroImgFailed, setHeroImgFailed] = useState(false);
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [carouselPaused, setCarouselPaused] = useState(false);
+  const [failedSlides, setFailedSlides] = useState<Record<number, boolean>>({});
   const [leafImgFailed, setLeafImgFailed] = useState(false);
   const [fieldImgFailed, setFieldImgFailed] = useState(false);
+
+  const heroSlides =
+    language === 'te'
+      ? [
+          {
+            src: '/src/assets/images/hero_botanical_lab_1797603922365.jpg',
+            alt: 'ఆరోగ్యకరమైన ఆకుపచ్చ పంటలతో నిండిన ఆధునిక గ్రీన్‌హౌస్',
+            kicker: 'నిజ-సమయ దృశ్య పరిశీలన · సేంద్రీయ మార్గదర్శనం',
+            caption: 'పంట ఒత్తిడి వ్యాప్తి చెందకముందే ఆకు లక్షణాలను ముందుగానే గుర్తించండి.',
+          },
+          {
+            src: '/src/assets/images/carousel_indoor_foliage_1797654509616.jpg',
+            alt: 'సూర్యరశ్మితో ప్రకాశించే ఇండోర్ మొక్కలు మరియు మాన్‌స్టెరా',
+            kicker: 'ఇండోర్ & బాల్కనీ మొక్కల సంరక్షణ',
+            caption: 'నీటిపారుదల సమతుల్యతను కాపాడి ఇంట్లోని మొక్కలను ఆరోగ్యంగా ఉంచండి.',
+          },
+          {
+            src: '/src/assets/images/carousel_field_crops_1797654510499.jpg',
+            alt: 'ఉదయపు సూర్యకాంతిలో ఆకుపచ్చ కూరగాయల పంట వరుసలు',
+            kicker: 'రైతులకు అనుకూలమైన పంట రక్షణ',
+            caption: 'కూరగాయలు మరియు పొలం పంటలకు సురక్షితమైన సేంద్రీయ సూచనలు.',
+          },
+          {
+            src: '/src/assets/images/scanner_leaf_sample_1797603923351.jpg',
+            alt: 'టమాటా మరియు ఆకు యొక్క స్పష్టమైన క్లోజ్-అప్ చిత్రం',
+            kicker: 'ఖచ్చితమైన ఆకు ఆరోగ్య తనిఖీ',
+            caption: 'ఆకు మచ్చలు, రంగు మార్పు మరియు మొక్క జాతిని క్షణాల్లో విశ్లేషించండి.',
+          },
+        ]
+      : [
+          {
+            src: '/src/assets/images/hero_botanical_lab_1797603922365.jpg',
+            alt: 'Modern sunlit agricultural greenhouse filled with healthy green crops',
+            kicker: 'Real-time Vision Inspection · Safe Organic Guidance',
+            caption: 'Identify early leaf symptoms before crop stress spreads.',
+          },
+          {
+            src: '/src/assets/images/carousel_indoor_foliage_1797654509616.jpg',
+            alt: 'Sunlit modern living space with thriving Monstera and potted houseplants',
+            kicker: 'Indoor & Balcony Plant Care',
+            caption: 'Diagnose overwatering, light stress, and leaf spots on houseplants.',
+          },
+          {
+            src: '/src/assets/images/carousel_field_crops_1797654510499.jpg',
+            alt: 'Thriving vegetable crop rows bathed in golden sunrise light',
+            kicker: 'Sustainable Field Protection',
+            caption: 'Practical cultural care and prevention tips for outdoor vegetable beds.',
+          },
+          {
+            src: '/src/assets/images/scanner_leaf_sample_1797603923351.jpg',
+            alt: 'Macro studio photograph of crisp green tomato foliage',
+            kicker: 'Precision Leaf Diagnostics',
+            caption: 'Inspect leaf venation, lesions, and foliage vitality in seconds.',
+          },
+        ];
+
+  useEffect(() => {
+    if (carouselPaused) return;
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
+    const timer = window.setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % heroSlides.length);
+    }, 5500);
+    return () => window.clearInterval(timer);
+  }, [carouselPaused, heroSlides.length]);
+
+  const goToPrevSlide = () => {
+    setActiveSlide((prev) => (prev - 1 + heroSlides.length) % heroSlides.length);
+  };
+
+  const goToNextSlide = () => {
+    setActiveSlide((prev) => (prev + 1) % heroSlides.length);
+  };
 
   const faqs =
     language === 'te'
       ? [
           {
-            q: 'PlantCare AI ఆకు చిత్రాలను ఎలా విశ్లేషిస్తుంది?',
+            q: 'PlantPulse ఆకు చిత్రాలను ఎలా విశ్లేషిస్తుంది?',
             a: 'మీరు JPG లేదా PNG ఆకు ఫోటోను అప్‌లోడ్ చేసినప్పుడు లేదా కెమెరాతో తీసినప్పుడు, మా AI దృష్టి నమూనా ఆకు ఆకారం, మచ్చలు, రంగు మార్పులను పరిశీలించి సాధ్యమైన వ్యాధి మరియు ఆరోగ్య స్థితిని నిజ-సమయంలో అంచనా వేస్తుంది.',
           },
           {
@@ -49,12 +129,12 @@ export function HomePage({ language, onNavigate }: HomePageProps) {
         ]
       : [
           {
-            q: 'How does PlantCare AI detect plant diseases from leaf photos?',
+            q: 'How does PlantPulse detect plant diseases from leaf photos?',
             a: 'When you upload or capture a clear JPG or PNG leaf image, our server-side vision AI inspects visible spots, chlorosis, lesions, and plant structure to return a real-time assessment with confidence and severity.',
           },
           {
             q: 'What happens if I upload a blurry photo or a non-plant image?',
-            a: 'PlantCare AI never fabricates results. If the photo is unclear, poorly lit, or does not contain foliage, the scanner explains why it could not classify the image and prompts for a clearer shot.',
+            a: 'PlantPulse never fabricates results. If the photo is unclear, poorly lit, or does not contain foliage, the scanner explains why it could not classify the image and prompts for a clearer shot.',
           },
           {
             q: 'Does the platform support organic and low-toxicity plant care?',
@@ -78,7 +158,7 @@ export function HomePage({ language, onNavigate }: HomePageProps) {
         <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="flex flex-col justify-center lg:col-span-6">
             <p className="text-sm font-medium text-[#1B5E20] dark:text-[#66BB6A]">
-              Free Smart Plant Diagnostics · English & తెలుగు
+              Live and let live · Free Smart Plant Diagnostics
             </p>
             <h1 className="mt-3 max-w-xl font-display text-[clamp(2.25rem,4vw,3.65rem)] font-bold leading-[1.1] tracking-tight text-balance text-[#142216] dark:text-[#EFF5F0]">
               {t(language, 'heroTitle')}{' '}
@@ -147,32 +227,103 @@ export function HomePage({ language, onNavigate }: HomePageProps) {
             </div>
           </div>
 
-          {/* Right Hero Botanical Image */}
+          {/* Right Hero Botanical Carousel */}
           <div className="lg:col-span-6">
-            <div className="relative h-full min-h-[320px] overflow-hidden rounded-2xl border border-[#DCE7DC] bg-[#DFF3E3] dark:border-[#1F2E23] dark:bg-[#132016]">
-              {!heroImgFailed ? (
-                <img
-                  src="/src/assets/images/hero_botanical_lab_1797603922365.jpg"
-                  alt="Modern sunlit agricultural greenhouse filled with healthy green crops"
-                  referrerPolicy="no-referrer"
-                  onError={() => setHeroImgFailed(true)}
-                  className="h-full w-full object-cover lg:min-h-[460px]"
-                />
-              ) : (
-                <div className="flex h-full min-h-[360px] flex-col items-center justify-center bg-gradient-to-br from-[#DFF3E3] to-[#C8E6C9] p-8 text-center dark:from-[#16271A] dark:to-[#1E3524]">
-                  <Leaf className="h-14 w-14 text-[#1B5E20] dark:text-[#66BB6A]" />
-                  <p className="mt-3 font-display text-lg font-semibold text-[#1B5E20] dark:text-[#EFF5F0]">
-                    Smart Botanical Care & Leaf Diagnostics
-                  </p>
+            <div
+              onMouseEnter={() => setCarouselPaused(true)}
+              onMouseLeave={() => setCarouselPaused(false)}
+              onFocusCapture={() => setCarouselPaused(true)}
+              onBlurCapture={() => setCarouselPaused(false)}
+              role="region"
+              aria-roledescription="carousel"
+              aria-label="PlantPulse botanical showcase"
+              className="relative h-full min-h-[340px] overflow-hidden rounded-2xl border border-[#DCE7DC] bg-[#DFF3E3] dark:border-[#1F2E23] dark:bg-[#132016] lg:min-h-[460px]"
+            >
+              {/* Slide Track */}
+              <div
+                className="flex h-full min-h-[340px] transition-transform duration-500 ease-out lg:min-h-[460px]"
+                style={{ transform: `translateX(-${activeSlide * 100}%)` }}
+              >
+                {heroSlides.map((slide, idx) => (
+                  <div
+                    key={slide.src}
+                    className="relative h-full w-full shrink-0"
+                    aria-hidden={activeSlide !== idx}
+                  >
+                    {!failedSlides[idx] ? (
+                      <img
+                        src={slide.src}
+                        alt={slide.alt}
+                        referrerPolicy="no-referrer"
+                        onError={() =>
+                          setFailedSlides((prev) => ({ ...prev, [idx]: true }))
+                        }
+                        className="h-full min-h-[340px] w-full object-cover lg:min-h-[460px]"
+                      />
+                    ) : (
+                      <div className="flex h-full min-h-[340px] flex-col items-center justify-center bg-gradient-to-br from-[#DFF3E3] to-[#C8E6C9] p-8 text-center dark:from-[#16271A] dark:to-[#1E3524] lg:min-h-[460px]">
+                        <Leaf className="h-14 w-14 text-[#1B5E20] dark:text-[#66BB6A]" />
+                        <p className="mt-3 font-display text-lg font-semibold text-[#1B5E20] dark:text-[#EFF5F0]">
+                          {slide.caption}
+                        </p>
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+
+              {/* Previous / Next Controls */}
+              <button
+                type="button"
+                onClick={goToPrevSlide}
+                aria-label="Previous slide"
+                className="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-black/45 text-white backdrop-blur-xs transition-colors hover:bg-black/65 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={goToNextSlide}
+                aria-label="Next slide"
+                className="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-black/45 text-white backdrop-blur-xs transition-colors hover:bg-black/65 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                <ChevronRight className="h-5 w-5" aria-hidden="true" />
+              </button>
+
+              {/* Bottom Caption Scrim + Slide Indicators */}
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent p-5 pt-12 text-white sm:p-6">
+                <div className="flex items-end justify-between gap-4">
+                  <div className="min-w-0">
+                    <p className="text-xs font-medium text-[#C8E6C9]">
+                      {heroSlides[activeSlide].kicker}
+                    </p>
+                    <p className="mt-1 font-display text-base font-semibold leading-snug text-white">
+                      {heroSlides[activeSlide].caption}
+                    </p>
+                  </div>
+                  <span className="shrink-0 font-mono text-xs tabular-nums text-white/80">
+                    0{activeSlide + 1} / 0{heroSlides.length}
+                  </span>
                 </div>
-              )}
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/35 to-transparent p-6 text-white">
-                <p className="text-xs font-medium text-[#C8E6C9]">
-                  Real-time Vision Inspection · Safe Organic Guidance
-                </p>
-                <p className="mt-1 font-display text-base font-semibold">
-                  Identify early leaf symptoms before crop stress spreads.
-                </p>
+
+                {/* Progress Indicator Bars */}
+                <div className="mt-4 flex items-center gap-2" role="tablist" aria-label="Carousel slides">
+                  {heroSlides.map((slide, idx) => (
+                    <button
+                      key={slide.src}
+                      type="button"
+                      role="tab"
+                      aria-selected={activeSlide === idx}
+                      aria-label={`Show slide ${idx + 1}`}
+                      onClick={() => setActiveSlide(idx)}
+                      className={`h-1.5 flex-1 rounded-full transition-colors duration-200 ${
+                        activeSlide === idx
+                          ? 'bg-[#81C784]'
+                          : 'bg-white/30 hover:bg-white/55'
+                      }`}
+                    />
+                  ))}
+                </div>
               </div>
             </div>
           </div>
@@ -290,7 +441,7 @@ export function HomePage({ language, onNavigate }: HomePageProps) {
                 <span>24/7 Agronomic Q&A</span>
               </div>
               <h3 className="mt-2 font-display text-lg font-bold text-[#142216] dark:text-[#EFF5F0]">
-                PlantCare Assistant
+                PlantPulse Assistant
               </h3>
               <p className="mt-1.5 text-sm leading-relaxed text-[#4B5E4D] dark:text-[#9CB0A0]">
                 Ask natural questions about soil health, organic compost, watering intervals, or pest prevention in English or Telugu.

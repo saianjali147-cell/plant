@@ -278,7 +278,7 @@ export function PlantScannerPage({
               {t(language, 'aiUnavailableTitle')}
             </h2>
             <p className="mt-1 text-sm">
-              No AI vision model key is currently connected on the server. PlantCare AI does not simulate or fabricate detection results. Please configure the Gemini API key in Settings &gt; Secrets to enable live leaf diagnosis.
+              No AI vision model key is currently connected on the server. PlantPulse does not simulate or fabricate detection results. Please configure the Gemini API key in Settings &gt; Secrets to enable live leaf diagnosis.
             </p>
           </div>
         </div>

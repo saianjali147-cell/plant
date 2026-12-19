@@ -338,7 +338,7 @@ export function AuthPage({
           </span>
           <h1 className="font-display text-2xl font-bold text-[#142216] dark:text-[#EFF5F0]">
             {mode === 'login'
-              ? 'Sign In to PlantCare AI'
+              ? 'Sign In to PlantPulse'
               : mode === 'signup'
               ? 'Create Grower Account'
               : 'Reset Password'}

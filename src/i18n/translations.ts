@@ -2,7 +2,7 @@ import type { Language } from '../types';
 
 export const TRANSLATIONS: Record<Language, Record<string, string>> = {
   en: {
-    brandName: 'PlantCare AI',
+    brandName: 'PlantPulse',
     navHome: 'Home',
     navScanner: 'Plant Scanner',
     navDashboard: 'Plant Dashboard',
@@ -23,7 +23,7 @@ export const TRANSLATIONS: Record<Language, Record<string, string>> = {
     themeLight: 'Light',
     themeDark: 'Dark',
 
-    howItWorksTitle: 'How PlantCare AI Works',
+    howItWorksTitle: 'How PlantPulse Works',
     howItWorksSubtitle:
       'Three practical steps from leaf photo to actionable agricultural guidance.',
     step1Title: '01. Capture or Upload Leaf',
@@ -39,7 +39,7 @@ export const TRANSLATIONS: Record<Language, Record<string, string>> = {
     featuresTitle: 'Built for Growers, Gardeners, and Agronomists',
     featuresSubtitle:
       'Every tool works together from real saved scan records and verified botanical knowledge.',
-    benefitsTitle: 'Why Growers Trust PlantCare AI',
+    benefitsTitle: 'Why Growers Trust PlantPulse',
     faqTitle: 'Frequently Asked Questions',
 
     scannerTitle: 'Smart Plant Leaf Scanner',
@@ -80,7 +80,7 @@ export const TRANSLATIONS: Record<Language, Record<string, string>> = {
     savedToHistory: 'Saved to History',
     addCareReminders: 'Add Care Reminders',
     downloadReport: 'Download Report',
-    askAssistantContext: 'Ask PlantCare Assistant',
+    askAssistantContext: 'Ask PlantPulse Assistant',
 
     statusHealthy: 'Healthy',
     statusAttention: 'Needs Attention',
@@ -110,7 +110,7 @@ export const TRANSLATIONS: Record<Language, Record<string, string>> = {
     saveTask: 'Add Care Task',
     searchLibraryPlaceholder: 'Search by plant name, species, or disease...',
 
-    assistantTitle: 'PlantCare Assistant',
+    assistantTitle: 'PlantPulse Assistant',
     assistantSubtitle:
       'Ask questions about plant diseases, watering schedules, soil health, fertilizers, sunlight, and organic care.',
     sendMessage: 'Send',
@@ -125,12 +125,12 @@ export const TRANSLATIONS: Record<Language, Record<string, string>> = {
     deleteRecord: 'Delete',
     viewReport: 'View Full Report',
 
-    aboutTitle: 'About PlantCare AI',
+    aboutTitle: 'About PlantPulse',
     aboutSubtitle:
       'Making practical agricultural diagnostics and organic plant care accessible to home gardeners and farmers.',
   },
   te: {
-    brandName: 'PlantCare AI',
+    brandName: 'PlantPulse',
     navHome: 'హోమ్',
     navScanner: 'మొక్కల స్కానర్',
     navDashboard: 'డాష్‌బోర్డ్',
@@ -151,7 +151,7 @@ export const TRANSLATIONS: Record<Language, Record<string, string>> = {
     themeLight: 'లైట్',
     themeDark: 'డార్క్',
 
-    howItWorksTitle: 'PlantCare AI ఎలా పనిచేస్తుంది',
+    howItWorksTitle: 'PlantPulse ఎలా పనిచేస్తుంది',
     howItWorksSubtitle:
       'ఆకు ఫోటో నుండి ఖచ్చితమైన వ్యవసాయ సంరక్షణ సూచనల వరకు మూడు సులభమైన దశలు.',
     step1Title: '01. ఆకు ఫోటో తీయండి లేదా అప్‌లోడ్ చేయండి',
@@ -167,7 +167,7 @@ export const TRANSLATIONS: Record<Language, Record<string, string>> = {
     featuresTitle: 'రైతులు మరియు తోటమాలి కోసం రూపొందించబడింది',
     featuresSubtitle:
       'మీ సేవ్ చేసిన స్కాన్ రికార్డులు మరియు వృక్షశాస్త్ర సమాచారంతో అన్ని సాధనాలు పనిచేస్తాయి.',
-    benefitsTitle: 'PlantCare AI ఎందుకు ఎంచుకోవాలి',
+    benefitsTitle: 'PlantPulse ఎందుకు ఎంచుకోవాలి',
     faqTitle: 'తరచుగా అడిగే ప్రశ్నలు',
 
     scannerTitle: 'స్మార్ట్ మొక్కల ఆకు స్కానర్',
@@ -208,7 +208,7 @@ export const TRANSLATIONS: Record<Language, Record<string, string>> = {
     savedToHistory: 'చరిత్రలో సేవ్ చేయబడింది',
     addCareReminders: 'సంరక్షణ రిమైండర్లు జోడించండి',
     downloadReport: 'నివేదిక డౌన్‌లోడ్ చేయండి',
-    askAssistantContext: 'PlantCare సహాయకుడిని అడగండి',
+    askAssistantContext: 'PlantPulse సహాయకుడిని అడగండి',
 
     statusHealthy: 'ఆరోగ్యంగా ఉంది',
     statusAttention: 'శ్రద్ధ అవసరం',
@@ -238,7 +238,7 @@ export const TRANSLATIONS: Record<Language, Record<string, string>> = {
     saveTask: 'పనిని జోడించండి',
     searchLibraryPlaceholder: 'మొక్క పేరు, జాతి లేదా వ్యాధితో వెతకండి...',
 
-    assistantTitle: 'PlantCare సహాయకుడు',
+    assistantTitle: 'PlantPulse సహాయకుడు',
     assistantSubtitle:
       'మొక్కల వ్యాధులు, నీటి షెడ్యూల్‌లు, నేల ఆరోగ్యం, ఎరువులు మరియు సేంద్రీయ తోటపని గురించి అడగండి.',
     sendMessage: 'పంపండి',
@@ -253,7 +253,7 @@ export const TRANSLATIONS: Record<Language, Record<string, string>> = {
     deleteRecord: 'తొలగించండి',
     viewReport: 'పూర్తి నివేదిక చూడండి',
 
-    aboutTitle: 'PlantCare AI గురించి',
+    aboutTitle: 'PlantPulse గురించి',
     aboutSubtitle:
       'తోటమాలి మరియు రైతుల కోసం సులభమైన మరియు విశ్వసనీయ AI మొక్కల ఆరోగ్య సహాయ వేదిక.',
   },

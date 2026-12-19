@@ -68,7 +68,7 @@ export function AboutPage({ language, onNavigate }: AboutPageProps) {
               Ready to inspect your plants?
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-[#4B5E4D] dark:text-[#9CB0A0]">
-              Upload a leaf photo to generate a complete Plant Health Report, schedule recurring care reminders, and consult PlantCare Assistant.
+              Upload a leaf photo to generate a complete Plant Health Report, schedule recurring care reminders, and consult PlantPulse Assistant.
             </p>
           </div>
           <button
